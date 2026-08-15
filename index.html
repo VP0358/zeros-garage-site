@@ -306,6 +306,84 @@
   .veh-note{text-align:center;margin-top:32px;font-size:13px;color:var(--muted)}
   .veh-note strong{color:var(--navy-800);font-weight:700}
 
+  /* ============ Legal / Special Purchase ============ */
+  .legal-wrap{background:#F5F7FA}
+  .legal-hero{position:relative;min-height:420px;color:#fff;overflow:hidden}
+  .legal-hero::before{
+    content:"";position:absolute;inset:0;
+    background:url('assets/legal-hero.jpg') center/cover no-repeat;
+    filter:brightness(.5) saturate(.9);
+  }
+  .legal-hero-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(135deg, rgba(11,27,43,.85) 0%, rgba(11,37,69,.78) 60%, rgba(11,37,69,.5) 100%);
+  }
+  .legal-hero-inner{position:relative;max-width:1180px;margin:0 auto;padding:96px 24px;text-align:center}
+  .legal-eyebrow{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.36em;color:var(--gold-soft);font-weight:600;margin-bottom:20px;padding:6px 16px;border:1px solid rgba(239,227,199,.4);border-radius:999px}
+  .legal-lead{font-size:14px;color:rgba(255,255,255,.8);letter-spacing:.14em;margin-bottom:20px;line-height:2}
+  .legal-h1{
+    font-family:var(--serif);font-weight:700;
+    font-size:clamp(24px,3.4vw,42px);color:#fff;line-height:1.55;letter-spacing:.06em;
+    margin-bottom:22px;
+  }
+  .legal-tag{
+    display:inline-block;
+    background:var(--navy-800);color:#fff;padding:4px 16px;
+    border-radius:4px;font-size:.85em;letter-spacing:.06em;
+    margin-right:.2em;box-shadow:0 2px 8px rgba(0,0,0,.2);
+  }
+  .legal-em{color:var(--gold);font-style:normal;font-size:1.15em;padding:0 .04em}
+  .legal-sub{color:rgba(255,255,255,.85);font-size:14px;line-height:2;letter-spacing:.06em}
+
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:80px}
+  .case{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:all .25s ease;display:flex;flex-direction:column}
+  .case:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--navy-800)}
+  .case-img{aspect-ratio:4/3;overflow:hidden;background:#f0f0f0}
+  .case-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .case:hover .case-img img{transform:scale(1.05)}
+  .case-body{padding:28px 26px 30px;flex:1;display:flex;flex-direction:column}
+  .case-tag{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--blue-500);font-weight:700;margin-bottom:10px}
+  .case h3{font-size:20px;color:var(--navy-900);letter-spacing:.06em;margin-bottom:12px}
+  .case p{font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:16px}
+  .case-list{list-style:none;padding:0;margin:auto 0 0;border-top:1px solid var(--line);padding-top:14px}
+  .case-list li{font-size:12px;color:var(--ink);padding:4px 0 4px 20px;position:relative;line-height:1.7}
+  .case-list li::before{content:"✓";position:absolute;left:0;top:4px;color:var(--gold);font-weight:800}
+
+  .legal-features{background:#fff;border-radius:16px;padding:56px 48px;margin-bottom:56px;border:1px solid var(--line)}
+  .legal-features-head{text-align:center;margin-bottom:40px}
+  .legal-features-head h3{font-size:clamp(20px,2.2vw,26px);color:var(--navy-900);letter-spacing:.06em;line-height:1.7}
+  .legal-features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+  .legal-feat{padding:24px;border-left:3px solid var(--gold);background:var(--bg-soft);border-radius:0 10px 10px 0}
+  .legal-feat-num{font-family:var(--mono);font-weight:800;font-size:12px;color:var(--blue-500);letter-spacing:.2em;margin-bottom:8px}
+  .legal-feat h4{font-family:var(--serif);font-size:17px;color:var(--navy-900);letter-spacing:.06em;margin-bottom:10px;line-height:1.5}
+  .legal-feat p{font-size:13px;color:var(--muted);line-height:1.9}
+
+  .legal-cta{
+    background:var(--navy-800);color:#fff;border-radius:14px;
+    padding:44px 48px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;
+  }
+  .legal-cta-tag{font-family:var(--mono);font-size:11px;letter-spacing:.32em;color:var(--gold-soft);font-weight:600;margin-bottom:12px}
+  .legal-cta h3{font-size:clamp(18px,2vw,22px);color:#fff;letter-spacing:.06em;line-height:1.7;margin-bottom:10px}
+  .legal-cta-lead{color:rgba(255,255,255,.75);font-size:13px;line-height:1.9}
+  .legal-cta-actions{display:flex;flex-direction:column;gap:10px;min-width:240px}
+  .legal-cta-actions .btn{justify-content:center;padding:16px 28px}
+  .legal-cta-actions .btn-ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+  .legal-cta-actions .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:#fff}
+
+  @media(max-width:1100px){
+    .case-grid{grid-template-columns:1fr;gap:20px}
+    .legal-features{padding:36px 28px}
+    .legal-features-grid{grid-template-columns:1fr;gap:20px}
+    .legal-cta{grid-template-columns:1fr;padding:32px 28px;text-align:center}
+    .legal-cta-actions{min-width:0}
+    .pc-only{display:none}
+  }
+  @media(max-width:600px){
+    .legal-hero-inner{padding:64px 24px}
+    .legal-features{padding:28px 20px}
+    .legal-cta{padding:28px 20px}
+  }
+
   /* ============ Message strip ============ */
   .msg-strip{
     background:var(--navy-800);color:#fff;padding:80px 0;
@@ -485,6 +563,7 @@
       <a href="#reasons">選ばれる理由</a>
       <a href="#flow">買取／販売の流れ</a>
       <a href="#vehicles">取扱車種</a>
+      <a href="#legal">法律関係者様へ</a>
       <a href="#faq">よくある質問</a>
       <a href="#company">会社概要</a>
     </nav>
@@ -756,6 +835,112 @@
   </div>
 </section>
 
+<!-- ==================== LEGAL / SPECIAL PURCHASE ==================== -->
+<section id="legal" class="legal-wrap">
+  <div class="legal-hero">
+    <div class="legal-hero-overlay"></div>
+    <div class="legal-hero-inner">
+      <span class="legal-eyebrow">FOR LEGAL PROFESSIONALS</span>
+      <p class="legal-lead">弁護士・法律事務所・破産管財人・相続財産管理人の皆様へ。</p>
+      <h2 class="legal-h1">
+        <span class="legal-tag">破産管財・相続物件</span>などの車両を<br>
+        <em class="legal-em">高価買取</em>いたします。
+      </h2>
+      <p class="legal-sub">管財業務に伴う中古車の換価・処分を、迫ったスケジュールにも対応。<br>書類取得から名義変更、引取りまで一貫して当社が対応します。</p>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-top:80px;padding-bottom:96px">
+    <div class="sec-head reveal" style="margin-bottom:48px">
+      <div class="sec-eyebrow">USE CASES</div>
+      <h2>クルマ買取　対応案件例</h2>
+      <div class="sec-divider"></div>
+      <p class="lead">一般のリセール不可とされるケースも、専門スタッフが適正に査定・引取りを行います。</p>
+    </div>
+
+    <div class="case-grid">
+      <article class="case reveal">
+        <div class="case-img"><img src="assets/case-bankruptcy.jpg" alt="破産管財車両の買取" loading="lazy"></div>
+        <div class="case-body">
+          <div class="case-tag">CASE 01</div>
+          <h3>破産管財車両</h3>
+          <p>破産手続で換価対象となった車両を、適正な市場価格で迅速に買取。少額管財にも柔軟に対応します。</p>
+          <ul class="case-list">
+            <li>相場に基づく透明な査定書を発行</li>
+            <li>直接取引により換価額を最大化</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case-img"><img src="assets/case-inheritance.jpg" alt="相続財産車両の買取" loading="lazy"></div>
+        <div class="case-body">
+          <div class="case-tag">CASE 02</div>
+          <h3>相続財産車両</h3>
+          <p>相続財産に含まれる車両を、相続人様・選任人様に代わり、適切な手続で引取りいたします。</p>
+          <ul class="case-list">
+            <li>名義変更・陣亡手続の代行対応</li>
+            <li>相続人多数の複雑案件も丁寧にサポート</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case-img"><img src="assets/case-abandoned.jpg" alt="放置車両の買取" loading="lazy"></div>
+        <div class="case-body">
+          <div class="case-tag">CASE 03</div>
+          <h3>放置車両</h3>
+          <p>長期間放置された車両・不動車・車検切れの車両もレッカー手配を含めて一括対応。</p>
+          <ul class="case-list">
+            <li>現地回収・レッカー手配を当社で完結</li>
+            <li>横浜・仙台・首都圏など遠方も対応</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="legal-features">
+      <div class="legal-features-head reveal">
+        <h3>弁護士・法律事務所・破産管財人・相続財産管理人の皆様が<br class="pc-only">当社をご利用いただく理由。</h3>
+      </div>
+      <div class="legal-features-grid">
+        <div class="legal-feat reveal">
+          <div class="legal-feat-num">01</div>
+          <h4>適正な市場価格による高価買取</h4>
+          <p>全国オークション相場・小売相場の両面から算定。適正な換価額を提示し、換価業務の受任者としての説明負担にも寄与します。</p>
+        </div>
+        <div class="legal-feat reveal">
+          <div class="legal-feat-num">02</div>
+          <h4>必要書類のワンストップ対応</h4>
+          <p>譲渡証明書・委任状・印鑑証明などの必要書類を当社でご案内。名義変更・陣亡手続もすべて当社で引き受けます。</p>
+        </div>
+        <div class="legal-feat reveal">
+          <div class="legal-feat-num">03</div>
+          <h4>全国対応の引取り・レッカー手配</h4>
+          <p>不動車・遠方でもレッカー手配を含めて当社で一括対応。現地に向かう手間をおかけさせません。</p>
+        </div>
+        <div class="legal-feat reveal">
+          <div class="legal-feat-num">04</div>
+          <h4>守秘義務の徹底とスピード対応</h4>
+          <p>案件情報は当社で厳重に管理。迫った換価スケジュールにも、最短当日の現地査定・引取りで対応します。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="legal-cta reveal">
+      <div class="legal-cta-copy">
+        <p class="legal-cta-tag">CONTACT FOR LEGAL CASES</p>
+        <h3>法人・事務所様専用のご相談窓口をご用意しております。</h3>
+        <p class="legal-cta-lead">換価車両の情報（車検証や写真など）をご共有いただければ、概算査定額をスピーディにご回答いたします。</p>
+      </div>
+      <div class="legal-cta-actions">
+        <a href="tel:019-681-3667" class="btn btn-primary">📞 019-681-3667</a>
+        <a href="#contact" class="btn btn-ghost">フォームで相談 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ==================== MESSAGE STRIP ==================== -->
 <section class="msg-strip tight">
   <div class="msg-strip-inner">
@@ -941,6 +1126,7 @@
           <li><a href="#reasons">選ばれる理由</a></li>
           <li><a href="#flow">買取／販売の流れ</a></li>
           <li><a href="#vehicles">取扱車種</a></li>
+          <li><a href="#legal">法律関係者様へ</a></li>
           <li><a href="#faq">よくある質問</a></li>
         </ul>
       </div>
